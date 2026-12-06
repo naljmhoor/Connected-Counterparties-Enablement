@@ -12,7 +12,7 @@ Separate from the developer presentation ([Connected-Counterparties](https://git
 5. When does a relationship become a suggestion?
 6. System suggests. You decide.
 7. One group, a bigger picture
-8. Let's see it in action
+8. Thank you
 
 All companies, people and figures are fictional. Business rules follow the Connected Counterparties User Manual.
 

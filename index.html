@@ -227,17 +227,6 @@ table.t tr.tot td{font-weight:800;color:var(--navy);border-bottom:0;background:v
 .ovl{border-radius:18px;border:1.5px solid var(--line);background:#fff;padding:16px 18px}
 .sum{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:16px;align-items:center;font-variant-numeric:tabular-nums}
 .sum .v{font-weight:800;text-align:right}
-.agenda{display:flex;flex-direction:column;gap:12px}
-.ag{display:flex;align-items:center;gap:18px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 20px;opacity:0;transform:translateX(-18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.2,1),border-color .3s,box-shadow .3s}
-.ag.on{opacity:1;transform:none}
-.ag:hover{border-color:#AEB6F3;box-shadow:0 10px 24px rgba(41,58,224,.1)}
-.ag .n{flex:none;width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.ag h3{font-size:23px;font-weight:800;color:var(--navy)}
-.ag p{font-size:15.5px;color:var(--muted);margin-top:2px}
-.path{display:flex;flex-direction:column;gap:8px}
-.path .st{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 14px;font-size:16px;font-weight:700;color:#fff}
-.path .st i{font-style:normal;flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.14);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
-.path .ar{color:#8E9AD6;font-size:14px;padding-left:20px;line-height:1}
 @media (prefers-reduced-motion: reduce){ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important} }
 </style>
 </head>
@@ -777,41 +766,10 @@ function S7(p){
   </div>`;
 }
 
-/* ================= SLIDE 8 — let's see it in action ================= */
-var AGENDA=[
-  ["Explore company relationships","Related companies, evidence and history"],
-  ["Review a suggested Risk Group","Members, criteria and supporting relationships"],
-  ["Make a group decision","Approve or reject, with justification"],
-  ["Explore group-level information","Exposure, repayment and financials"],
-  ["Handle reassessment","Keep, modify or dissolve a flagged group"]
-];
-function S8(p){
-  var st=p.st,set=p.set;
-  useEffect(function(){
-    if(st.n>=5) return;
-    var t=setTimeout(function(){set({n:(st.n||0)+1});},st.n?260:400);
-    return function(){clearTimeout(t);};
-  },[st.n]);
-  return html`<div className="body" style=${{gap:28}}>
-    <div className="col" style=${{flex:"0 0 820px"}}>
-      <div className="agenda">${AGENDA.map(function(a,i){return html`<div key=${i} className=${"ag"+(st.n>i?" on":"")}><span className="n">${i+1}</span><div><h3>${a[0]}</h3><p>${a[1]}</p></div></div>`;})}</div>
-    </div>
-    <div className="col" style=${{flex:1,gap:16}}>
-      <div style=${{background:"radial-gradient(500px 300px at 80% 0%,#24358A,#0F1A3C)",borderRadius:22,padding:"22px 24px",color:"#fff"}}>
-        <div style=${{fontSize:13,fontWeight:800,color:"#9AA6D6",letterSpacing:".04em",marginBottom:12}}>WHERE TO FIND IT</div>
-        <div className="path">
-          <div className="st"><i>1</i>Admin Portal</div><div className="ar">↓</div>
-          <div className="st"><i>2</i>Search by Unified Number or CR Number</div><div className="ar">↓</div>
-          <div className="st"><i>3</i>Company profile → Connected Counterparties</div><div className="ar">↓</div>
-          <div className="st" style=${{background:"rgba(143,160,255,.18)",borderColor:"rgba(143,160,255,.5)"}}><i>4</i>Relationships  ·  Risk Groups</div>
-        </div>
-      </div>
-      <div className="panel" style=${{display:"flex",gap:14,alignItems:"center",padding:"16px 20px"}}>
-        <span style=${{flex:"none",width:46,height:46,borderRadius:12,background:"#E5E7FB",color:"#293AE0",display:"flex",alignItems:"center",justifyContent:"center"}}><${IcDoc}/></span>
-        <div><b style=${{fontSize:17,color:"#0F1A3C"}}>Connected Counterparties User Manual</b><p style=${{fontSize:14.5,color:"#5B6475",marginTop:2,lineHeight:1.4}}>Every screen, rule and calculation, for future reference.</p></div>
-      </div>
-      <div style=${{marginTop:"auto",fontSize:36,fontWeight:800,color:"#0F1A3C",letterSpacing:"-.02em",lineHeight:1.1}}>System suggests.<br/><span style=${{color:"#293AE0"}}>You decide.</span></div>
-    </div>
+/* ================= SLIDE 8 — thank you ================= */
+function S8(){
+  return html`<div className="body" style=${{marginTop:0,alignItems:"center",justifyContent:"center",position:"relative",zIndex:1}}>
+    <h1 className="hero fade-in" style=${{fontSize:120,textAlign:"center"}}><em>Thank you</em></h1>
   </div>`;
 }
 
@@ -852,16 +810,16 @@ var SLIDES=[
      demo:"نضغط Consolidate exposure ونشوف كيف رصيد A و B يتجمع في رقم واحد. نمر بسرعة على التبويبات الأربعة. بعدين نضغط Add B + C group: B موجودة في المجموعتين، فلو جمعنا التعرضين بنحسب B مرتين.",
      emph:["الأرقام توضيحية فقط","لا نجمع تعرضات المجموعات المتداخلة","N/A يعني غير متوفر، مو صفر","الأرصدة والسداد تحدّث الأرقام لكن ما ترفع إعادة تقييم"],
      next:"خلونا نشوفها على النظام."}},
-  {k:"Live demo",title:"Let’s see it in action",C:S8,time:"٣٠ ثانية",
-   notes:{say:"هذا كان المفهوم. الحين بننتقل للنظام ونمشي على خمس نقاط. ودليل المستخدم موجود كمرجع لكل التفاصيل والقواعد.",
-     demo:"نفتح لوحة الإدارة، نبحث عن الشركة بالرقم الموحد أو السجل التجاري، ونفتح Connected Counterparties من القائمة الجانبية.",
-     emph:["نستخدم شركة تجريبية، أو نتأكد إن ما فيه بيانات عملاء حقيقية ظاهرة أثناء العرض","الدليل يغطي كل الحالات والقواعد","القاعدة الذهبية: النظام يقترح وأنتم تقررون"],
-     next:"نبدأ العرض المباشر."}}
+  {k:"Thank you",title:"Thank you",C:S8,dark:true,bare:true,time:"١٠ ثواني",
+   notes:{say:"شكراً لكم على وقتكم. ودليل المستخدم موجود كمرجع لأي تفاصيل.",
+     demo:"نترك الشريحة على الشاشة ونفتح المجال للأسئلة، أو ننتقل للعرض المباشر على النظام.",
+     emph:["النظام يقترح، والقرار عند المستخدم المخوّل"],
+     next:"نهاية العرض."}}
 ];
 function defaults(){return {
   0:{phase:0,run:0},1:{step:0},2:{step:0},3:{sel:"own",man:false},
   4:{mode:"before",ownA:60,ownB:60,flag:false,fl:0},
-  5:{step:0},6:{view:"fin",cons:false,ovl:false},7:{n:0}
+  5:{step:0},6:{view:"fin",cons:false,ovl:false},7:{}
 };}
 
 /* ---------- presenter window ---------- */
