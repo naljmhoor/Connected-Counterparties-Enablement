@@ -21,8 +21,6 @@ All companies, people and figures are fictional. Business rules follow the Conne
 | --- | --- |
 | → / Space / PgDn | Next slide |
 | ← / PgUp | Previous slide |
-| N | Presenter notes (Saudi Arabic) on the slide |
-| P | Presenter notes in a separate window with timer |
 | F | Full screen |
 | ? | Keyboard help |
 
